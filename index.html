@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>你的灵魂香气 · 主题香水测试</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Noto+Serif+SC:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #1a1510;
+    --parchment: #f5efe6;
+    --gold: #c9a96e;
+    --gold-light: #e8d5b0;
+    --amber: #8b6914;
+    --mist: #d4c9bb;
+    --smoke: #7a6e63;
+    --cream: #faf6f0;
+    --blush: #e8d5c4;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background-color: var(--ink);
+    color: var(--parchment);
+    font-family: 'Noto Serif SC', 'Cormorant Garamond', serif;
+    font-weight: 300;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Background texture */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      radial-gradient(ellipse at 20% 20%, rgba(201,169,110,0.06) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 80%, rgba(139,105,20,0.05) 0%, transparent 50%),
+      radial-gradient(ellipse at 50% 50%, rgba(42,35,25,0.8) 0%, transparent 100%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container {
+    position: relative;
+    z-index: 1;
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 0 2rem;
+  }
+
+  /* ── Cover ── */
+  #cover {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 4rem 2rem;
+  }
+
+  .cover-ornament {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    color: var(--gold);
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    margin-bottom: 2.5rem;
+    opacity: 0;
+    animation: fadeUp 1s ease 0.3s forwards;
+  }
+
+  .cover-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.8rem, 8vw, 4.5rem);
+    font-weight: 300;
+    font-style: italic;
+    line-height: 1.15;
+    color: var(--parchment);
+    margin-bottom: 0.5rem;
+    opacity: 0;
+    animation: fadeUp 1s ease 0.6s forwards;
+  }
+
+  .cover-subtitle {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.05rem;
+    color: var(--gold);
+    letter-spacing: 0.25em;
+    margin-bottom: 2rem;
+    opacity: 0;
+    animation: fadeUp 1s ease 0.8s forwards;
+  }
+
+  .cover-divider {
+    width: 120px;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--gold), transparent);
+    margin: 1.5rem auto;
+    opacity: 0;
+    animation: fadeIn 1.2s ease 1s forwards;
+  }
+
+  .cover-desc {
+    font-size: 0.95rem;
+    line-height: 1.9;
+    color: var(--mist);
+    max-width: 420px;
+    margin: 0 auto 3rem;
+    opacity: 0;
+    animation: fadeUp 1s ease 1.2s forwards;
+  }
+
+  .btn-start {
+    display: inline-block;
+    padding: 0.9rem 3rem;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    background: transparent;
+    font-family: 'Noto Serif SC', serif;
+    font-size: 0.9rem;
+    font-weight: 300;
+    letter-spacing: 0.2em;
+    cursor: pointer;
+    transition: all 0.4s ease;
+    opacity: 0;
+    animation: fadeUp 1s ease 1.5s forwards;
+  }
+
+  .btn-start:hover {
+    background: var(--gold);
+    color: var(--ink);
+  }
+
+  /* ── Quiz ── */
+  #quiz { display: none; padding: 3rem 0 5rem; }
+
+  .progress-bar {
+    width: 100%;
+    height: 1px;
+    background: rgba(201,169,110,0.2);
+    margin-bottom: 3.5rem;
+    position: relative;
+    overflow: visible;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: var(--gold);
+    transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .progress-label {
+    position: absolute;
+    right: 0;
+    top: 8px;
+    font-size: 0.72rem;
+    letter-spacing: 0.15em;
+    color: var(--smoke);
+  }
+
+  .question-block {
+    animation: fadeUp 0.5s ease forwards;
+  }
+
+  .q-number {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.3em;
+    color: var(--gold);
+    margin-bottom: 1.2rem;
+  }
+
+  .q-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.35rem, 3.5vw, 1.7rem);
+    font-style: italic;
+    font-weight: 300;
+    line-height: 1.55;
+    color: var(--parchment);
+    margin-bottom: 2.5rem;
+  }
+
+  .options-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+  }
+
+  .option-btn {
+    display: block;
+    width: 100%;
+    padding: 1rem 1.4rem;
+    border: 0.5px solid rgba(201,169,110,0.3);
+    background: rgba(201,169,110,0.03);
+    color: var(--mist);
+    font-family: 'Noto Serif SC', serif;
+    font-size: 0.88rem;
+    font-weight: 300;
+    line-height: 1.65;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    letter-spacing: 0.03em;
+  }
+
+  .option-btn:hover {
+    border-color: var(--gold);
+    color: var(--gold-light);
+    background: rgba(201,169,110,0.07);
+    transform: translateX(6px);
+  }
+
+  .option-btn.selected {
+    border-color: var(--gold);
+    background: rgba(201,169,110,0.12);
+    color: var(--gold-light);
+  }
+
+  .nav-row {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 2.5rem;
+  }
+
+  .btn-next {
+    padding: 0.7rem 2rem;
+    border: 0.5px solid var(--gold);
+    background: transparent;
+    color: var(--gold);
+    font-family: 'Noto Serif SC', serif;
+    font-size: 0.85rem;
+    letter-spacing: 0.15em;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+  .btn-next:hover:not(:disabled) {
+    background: var(--gold);
+    color: var(--ink);
+  }
+
+  .btn-next:disabled {
+    opacity: 0.3;
+    cursor: default;
+  }
+
+  /* ── Result ── */
+  #result { display: none; padding: 4rem 0 6rem; text-align: center; }
+
+  .result-label {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.4em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.2s forwards;
+  }
+
+  .result-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.2rem, 7vw, 3.8rem);
+    font-style: italic;
+    font-weight: 300;
+    line-height: 1.2;
+    color: var(--parchment);
+    margin-bottom: 0.4rem;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.5s forwards;
+  }
+
+  .result-en {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.9rem;
+    letter-spacing: 0.3em;
+    color: var(--gold);
+    margin-bottom: 2rem;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.7s forwards;
+  }
+
+  .result-divider {
+    width: 80px;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--gold), transparent);
+    margin: 0 auto 2.5rem;
+    opacity: 0;
+    animation: fadeIn 1s ease 0.9s forwards;
+  }
+
+  .result-notes {
+    display: flex;
+    justify-content: center;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+    margin-bottom: 2.5rem;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 1s forwards;
+  }
+
+  .note-tag {
+    padding: 0.3rem 0.9rem;
+    border: 0.5px solid rgba(201,169,110,0.4);
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    color: var(--gold-light);
+  }
+
+  .result-poem {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.15rem;
+    font-style: italic;
+    line-height: 2;
+    color: var(--mist);
+    margin-bottom: 2rem;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 1.1s forwards;
+  }
+
+  .result-desc {
+    font-size: 0.9rem;
+    line-height: 1.95;
+    color: var(--smoke);
+    max-width: 520px;
+    margin: 0 auto 2rem;
+    text-align: left;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 1.3s forwards;
+  }
+
+  .result-recs {
+    border-top: 0.5px solid rgba(201,169,110,0.2);
+    border-bottom: 0.5px solid rgba(201,169,110,0.2);
+    padding: 1.8rem 0;
+    margin: 2rem 0;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 1.5s forwards;
+  }
+
+  .recs-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.3em;
+    color: var(--gold);
+    margin-bottom: 1.2rem;
+  }
+
+  .recs-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .rec-item {
+    font-size: 0.88rem;
+    color: var(--mist);
+    font-style: italic;
+    letter-spacing: 0.05em;
+  }
+
+  .rec-item span {
+    color: var(--gold-light);
+    font-style: normal;
+  }
+
+  .btn-restart {
+    margin-top: 1.5rem;
+    display: inline-block;
+    padding: 0.8rem 2.5rem;
+    border: 0.5px solid rgba(201,169,110,0.4);
+    color: var(--smoke);
+    background: transparent;
+    font-family: 'Noto Serif SC', serif;
+    font-size: 0.82rem;
+    letter-spacing: 0.15em;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 1.7s forwards;
+  }
+
+  .btn-restart:hover { color: var(--gold); border-color: var(--gold); }
+
+  /* ── Animations ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(18px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+
+  /* ── Scroll reveal ── */
+  .reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 480px) {
+    .cover-desc { font-size: 0.88rem; }
+    .q-text { font-size: 1.2rem; }
+    .option-btn { font-size: 0.83rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ── Cover ── -->
+<section id="cover">
+  <div class="container">
+    <p class="cover-ornament">Olfactory Portrait</p>
+    <h1 class="cover-title">你的灵魂<br>飘散着什么气息？</h1>
+    <p class="cover-subtitle">· 主题香水人格测试 ·</p>
+    <div class="cover-divider"></div>
+    <p class="cover-desc">
+      香气是最诚实的语言。<br>
+      它不需要解释，只是悄悄地，在你经过之后，留下一个轮廓。<br><br>
+      十二道问题，探寻属于你的那一瓶气味。
+    </p>
+    <button class="btn-start" onclick="startQuiz()">开始探寻</button>
+  </div>
+</section>
+
+<!-- ── Quiz ── -->
+<section id="quiz">
+  <div class="container">
+    <div class="progress-bar">
+      <div class="progress-fill" id="progress-fill" style="width:0%"></div>
+      <span class="progress-label" id="progress-label">0 / 12</span>
+    </div>
+    <div id="question-area"></div>
+  </div>
+</section>
+
+<!-- ── Result ── -->
+<section id="result">
+  <div class="container">
+    <div id="result-content"></div>
+  </div>
+</section>
+
+<script>
+const questions = [
+  {
+    text: "深夜，你一个人坐在窗边。此刻，窗外的空气更接近哪一种？",
+    dim: "time",
+    options: [
+      { text: "凌晨三点后的雨，湿冷，带着土腥与某种彻底的寂静", val: "night" },
+      { text: "黄昏刚过，空气里还有一点阳光的余温与草的甜", val: "dusk" },
+      { text: "正午，强烈、清晰、不留任何余地的白光", val: "noon" },
+      { text: "清晨未醒时分，薄雾，一切尚未开始", val: "dawn" }
+    ]
+  },
+  {
+    text: "有人问你：你喜欢哪种花？你的第一反应，是哪一种气味浮上来？",
+    dim: "floral",
+    options: [
+      { text: "玫瑰——但不是甜蜜的那种，是带刺的、幽暗的、近乎危险的", val: "dark" },
+      { text: "茉莉，夜里开放，清冽又浓郁，令人无法忽视", val: "white" },
+      { text: "桂花，秋天傍晚，遥远而不可及，只知道它在某处", val: "soft" },
+      { text: "我不喜欢花香——我更被苔藓、木头、泥土的气息打动", val: "green" }
+    ]
+  },
+  {
+    text: "在一座你从未到过的图书馆里，你会被哪一排书架吸引？",
+    dim: "world",
+    options: [
+      { text: "老旧的纸页，褪色的封面，一种来自另一个世纪的沉默", val: "classic" },
+      { text: "植物学与自然史——那些手绘的标本图谱，精确而感性", val: "nature" },
+      { text: "诗集与随笔，薄薄的，却藏着某种无法用散文说清的东西", val: "poetic" },
+      { text: "地图与旅行文学，那些真实存在却从未被你踏上的土地", val: "journey" }
+    ]
+  },
+  {
+    text: "你的皮肤更像哪一种质地的气味？",
+    dim: "skin",
+    options: [
+      { text: "琥珀、麝香、某种温热而深沉的兽皮感", val: "animalic" },
+      { text: "刚洗完澡的棉织品，干净、轻盈、不留任何痕迹", val: "clean" },
+      { text: "盐、海风、阳光晒过后的皮肤——某种地理上的记忆", val: "marine" },
+      { text: "树脂、岩蔷薇、干燥的地中海灌木，带着草本的苦", val: "resin" }
+    ]
+  },
+  {
+    text: "你最难以忘记的那次告别，发生在什么时节？",
+    dim: "season",
+    options: [
+      { text: "冬天，凛冽，空气像玻璃一样，一切都看得过于清楚", val: "winter" },
+      { text: "秋天，落叶腐化的甜，一种既温柔又无法阻止的失去", val: "autumn" },
+      { text: "夏天，过于饱满，热度让人无处逃脱，告别也因此变得具体", val: "summer" },
+      { text: "春天，万物生长，而你偏偏在这时候失去了什么", val: "spring" }
+    ]
+  },
+  {
+    text: "如果你的情绪有气味，「孤独」的气味最接近……",
+    dim: "emotion",
+    options: [
+      { text: "烟——不是呛鼻的，是漂散的，带着一点焚烧之后的余烬", val: "smoke" },
+      { text: "干燥的针叶林，高海拔的空气，无人的山脊", val: "forest" },
+      { text: "一间空屋子，午后的光，旧家具的气息与灰尘", val: "empty" },
+      { text: "海岸，咸湿，海鸥的叫声听上去也是蓝色的", val: "ocean" }
+    ]
+  },
+  {
+    text: "哪一种饮品，最接近你对亲密关系的想象？",
+    dim: "intimacy",
+    options: [
+      { text: "威士忌——复杂、缓慢、需要时间才能真正理解它", val: "complex" },
+      { text: "煎茶——清苦、清醒、美好但绝不粘腻", val: "astringent" },
+      { text: "热牛奶加肉桂——温柔、家常、令人想起某个特定的厨房", val: "warm" },
+      { text: "矿泉水——我不需要它是任何东西，只需要它是它自己", val: "pure" }
+    ]
+  },
+  {
+    text: "你走进一家不认识的店，吸引你停下脚步的气味，更像……",
+    dim: "space",
+    options: [
+      { text: "木材与松节油，某种工艺或手作的气息", val: "craft" },
+      { text: "旧纸与皮革，时间的味道", val: "aged" },
+      { text: "香料与檀木，来自某个更远的地方", val: "spice" },
+      { text: "新鲜的混凝土与金属，冷静、当代、不留情面", val: "urban" }
+    ]
+  },
+  {
+    text: "在你的记忆里，「幸福」几乎总是和哪一种气味连在一起？",
+    dim: "happiness",
+    options: [
+      { text: "食物——确切的某一道菜，某一种发酵或烘焙的香气", val: "food" },
+      { text: "泥土、草、被雨水淋湿的石头路", val: "earth" },
+      { text: "某个人的气味，无法描述，只是辨认", val: "person" },
+      { text: "说不清楚——幸福的时候我从来不去分析", val: "undefined" }
+    ]
+  },
+  {
+    text: "你倾向于在哪个时刻喷上香水？",
+    dim: "ritual",
+    options: [
+      { text: "出门前，作为一种进入世界的仪式与盔甲", val: "armor" },
+      { text: "睡前，只为自己，一种对孤身一人的确认", val: "private" },
+      { text: "情绪低落时，气味是一种对自我的安慰", val: "comfort" },
+      { text: "我不固定——当我想到它，当气味召唤我", val: "instinct" }
+    ]
+  },
+  {
+    text: "在植物的世界里，你感觉自己更接近哪一种存在？",
+    dim: "plant",
+    options: [
+      { text: "雪松——沉默、垂直、冬天也不放弃绿色", val: "cedar" },
+      { text: "薰衣草——被采摘与晾晒，在消失中达到最完整的自我", val: "lavender" },
+      { text: "岩蔷薇——在干旱与石砾中生长，把苦涩变成香气", val: "cistus" },
+      { text: "菌菇——在阴暗潮湿处，安静地将腐败转化为新生", val: "fungi" }
+    ]
+  },
+  {
+    text: "最后一问：如果你的一生是一瓶香水，它的后调应当留下什么？",
+    dim: "legacy",
+    options: [
+      { text: "木质的温热，某种根系的深沉，让人想起家与土地", val: "woody" },
+      { text: "淡淡的烟与灰，曾经燃烧过的证明，安静而不悲伤", val: "smoky" },
+      { text: "麝香与蜂蜡，皮肤之上，生命本身最原始的气息", val: "musk" },
+      { text: "干花与旧信纸，某种美好事物的残留，足以被记住", val: "nostalgic" }
+    ]
+  }
+];
+
+// Perfume results
+const results = {
+  "幽暗玫瑰人": {
+    en: "La Rose Noire",
+    notes: ["黑玫瑰", "乌木", "皮革", "没药"],
+    poem: "你以为你在凋谢，\n其实你只是在，\n变得更浓。",
+    desc: "你身上有一种让人无法轻易靠近的气场——不是冷漠，而是深度。你对美有极高的辨别力，同时对虚伪与浅薄几乎没有耐心。你的气味是黑玫瑰与乌木：表面是花，底部是根，根部藏着漫长的地下旅程。",
+    recs: [
+      { brand: "Juliette Has a Gun", name: "Magnolia Bliss" },
+      { brand: "Serge Lutens", name: "La Vierge de Fer" },
+      { brand: "Black Phoenix Alchemy Lab", name: "The Obsidian Widow" }
+    ]
+  },
+  "晨雾漫步者": {
+    en: "Le Marcheur du Matin",
+    notes: ["冷翠", "露水", "白麝香", "薄荷"],
+    poem: "世界在你身后，\n你走得比记忆，\n还要轻。",
+    desc: "你属于那种让人靠近时感觉自己也被清洗了一遍的人。你不喧哗，但你在场。你的气味是清晨的空气：没有重量，却让人想要深吸一口，再一口。某种无法被占有的纯净，是你最迷人的部分。",
+    recs: [
+      { brand: "Diptyque", name: "L'Ombre dans l'Eau" },
+      { brand: "Comme des Garçons", name: "Incense Avignon" },
+      { brand: "Jo Malone", name: "Nectarine Blossom & Honey" }
+    ]
+  },
+  "暮色收集者": {
+    en: "Le Collectionneur du Crépuscule",
+    notes: ["琥珀", "桂花", "旧纸", "广藿香"],
+    poem: "你总是在黄昏时分，\n想起一些，\n从未发生过的往事。",
+    desc: "你对时间有着独特的感知——不是在追赶它，而是在收藏它。一张旧照片、一本折角的书、一个陌生人的侧脸，都能让你短暂地停留在某个与当下平行的时刻。你的气味复杂而温柔，像一封从未寄出的信。",
+    recs: [
+      { brand: "Guerlain", name: "Shalimar" },
+      { brand: "Atelier Cologne", name: "Oud Saphir" },
+      { brand: "Maison Margiela", name: "Replica – By the Fireplace" }
+    ]
+  },
+  "旷野留守人": {
+    en: "Le Gardien du Désert",
+    notes: ["岩蔷薇", "雪松", "焦木", "海盐"],
+    poem: "空旷不是空虚，\n那是你替自己，\n留出来的地方。",
+    desc: "你在人群中很少感到真正的归属，却在旷野、山脊、海岸这些「无人」的地方找到某种奇异的安宁。你不需要被理解，你需要空间。你的气味带着大地与矿物：苦、干、有时刺，却真实得让人信服。",
+    recs: [
+      { brand: "Memo Paris", name: "Marfa" },
+      { brand: "Comme des Garçons", name: "Amazingreen" },
+      { brand: "Le Labo", name: "Santal 33" }
+    ]
+  },
+  "烟草沉默者": {
+    en: "Le Fumeur Silencieux",
+    notes: ["烟草叶", "香草", "皮革", "没药"],
+    poem: "你说话很少，\n但你离开之后，\n房间里还有你。",
+    desc: "你是那种不必多言却让人印象深刻的存在。你的存在感不来自声量，而来自某种难以言说的密度。你的气味温热、复杂、带着某种经历过漫长燃烧之后的从容——烟草与香草，沉默与回甘。",
+    recs: [
+      { brand: "Tom Ford", name: "Tobacco Vanille" },
+      { brand: "Serge Lutens", name: "Fumerie Turque" },
+      { brand: "Maison Francis Kurkdjian", name: "Grand Soir" }
+    ]
+  },
+  "深林隐居者": {
+    en: "L'Habitant de la Forêt",
+    notes: ["针叶", "苔藓", "湿木", "岩兰草"],
+    poem: "你在树木之间，\n找到了自己，\n不需要名字的那部分。",
+    desc: "你有一种天然的，对复杂人际与喧嚣都市的疏离感。不是逃避——而是你更清楚，什么才是真正让你呼吸的东西。你的气味是深林：湿润、暗绿、有腐叶也有新芽，完整而自给自足。",
+    recs: [
+      { brand: "Etat Libre d'Orange", name: "The Ghost in the Shell" },
+      { brand: "Comme des Garçons", name: "Forest" },
+      { brand: "Guerlain", name: "Vetiver" }
+    ]
+  }
+};
+
+let current = 0;
+let answers = [];
+let selectedVal = null;
+
+const scores = {
+  dark: 0, night: 0, smoke: 0, animalic: 0, complex: 0,    // 幽暗
+  dawn: 0, clean: 0, white: 0, pure: 0, marine: 0,          // 晨雾
+  soft: 0, dusk: 0, autumn: 0, aged: 0, nostalgic: 0,       // 暮色
+  earth: 0, green: 0, resin: 0, cistus: 0, earth2: 0,       // 旷野
+  smoky: 0, astringent: 0, armor: 0, spice: 0, fungi: 0,    // 烟草
+  forest: 0, nature: 0, classic: 0, empty: 0, fungi2: 0     // 深林
+};
+
+const resultMap = {
+  "dark night smoke animalic complex": "幽暗玫瑰人",
+  "dawn clean white pure marine":       "晨雾漫步者",
+  "soft dusk autumn aged nostalgic":    "暮色收集者",
+  "earth green resin cistus":           "旷野留守人",
+  "smoky astringent armor spice":       "烟草沉默者",
+  "forest nature classic empty":        "深林隐居者"
+};
+
+// Scoring buckets
+function classify(val) {
+  const dark =   ["dark","night","smoke","animalic","complex","dark","smoky","urban","person"];
+  const morning = ["dawn","clean","white","pure","marine","spring","clean","craft","instinct"];
+  const dusk =   ["soft","dusk","autumn","aged","nostalgic","lavender","food","warm","private"];
+  const wild =   ["earth","green","resin","cistus","winter","ocean","earth","undefined","cedar"];
+  const tobacco= ["smoky","astringent","armor","spice","summer","empty","food","complex","fungi"];
+  const forest = ["forest","nature","classic","empty","winter","forest","earth","aged","fungi"];
+
+  if (dark.includes(val)) return "幽暗玫瑰人";
+  if (morning.includes(val)) return "晨雾漫步者";
+  if (dusk.includes(val)) return "暮色收集者";
+  if (wild.includes(val)) return "旷野留守人";
+  if (tobacco.includes(val)) return "烟草沉默者";
+  if (forest.includes(val)) return "深林隐居者";
+  return null;
+}
+
+function startQuiz() {
+  document.getElementById('cover').style.display = 'none';
+  document.getElementById('quiz').style.display = 'block';
+  renderQuestion();
+}
+
+function renderQuestion() {
+  selectedVal = null;
+  const q = questions[current];
+  const pct = Math.round((current / questions.length) * 100);
+  document.getElementById('progress-fill').style.width = pct + '%';
+  document.getElementById('progress-label').textContent = current + ' / ' + questions.length;
+
+  const area = document.getElementById('question-area');
+  area.innerHTML = `
+    <div class="question-block">
+      <p class="q-number">QUESTION ${String(current + 1).padStart(2, '0')}</p>
+      <p class="q-text">${q.text}</p>
+      <ul class="options-list">
+        ${q.options.map((o, i) => `
+          <li>
+            <button class="option-btn" onclick="selectOption(this, '${o.val}')">
+              ${o.text}
+            </button>
+          </li>
+        `).join('')}
+      </ul>
+      <div class="nav-row">
+        <button class="btn-next" id="btn-next" onclick="nextQuestion()" disabled>
+          ${current < questions.length - 1 ? '继续 →' : '查看结果 →'}
+        </button>
+      </div>
+    </div>
+  `;
+}
+
+function selectOption(el, val) {
+  document.querySelectorAll('.option-btn').forEach(b => b.classList.remove('selected'));
+  el.classList.add('selected');
+  selectedVal = val;
+  document.getElementById('btn-next').disabled = false;
+}
+
+function nextQuestion() {
+  if (!selectedVal) return;
+  answers.push(selectedVal);
+  current++;
+
+  if (current >= questions.length) {
+    showResult();
+  } else {
+    renderQuestion();
+  }
+}
+
+function showResult() {
+  document.getElementById('quiz').style.display = 'none';
+  const section = document.getElementById('result');
+  section.style.display = 'block';
+
+  // Count votes
+  const tally = {};
+  answers.forEach(val => {
+    const key = classify(val);
+    if (key) tally[key] = (tally[key] || 0) + 1;
+  });
+
+  let winner = Object.keys(tally).sort((a,b) => tally[b]-tally[a])[0];
+  if (!winner) winner = "暮色收集者";
+
+  const r = results[winner];
+
+  document.getElementById('result-content').innerHTML = `
+    <p class="result-label" style="opacity:0;animation:fadeUp 0.8s ease 0.2s forwards">你的灵魂香气</p>
+    <h2 class="result-name" style="opacity:0;animation:fadeUp 0.8s ease 0.5s forwards">${winner}</h2>
+    <p class="result-en" style="opacity:0;animation:fadeUp 0.8s ease 0.7s forwards">${r.en}</p>
+    <div class="result-divider" style="opacity:0;animation:fadeIn 1s ease 0.9s forwards"></div>
+    <div class="result-notes" style="opacity:0;animation:fadeUp 0.8s ease 1s forwards">
+      ${r.notes.map(n => `<span class="note-tag">${n}</span>`).join('')}
+    </div>
+    <p class="result-poem" style="opacity:0;animation:fadeUp 0.8s ease 1.1s forwards">${r.poem.replace(/\n/g,'<br>')}</p>
+    <p class="result-desc" style="opacity:0;animation:fadeUp 0.8s ease 1.3s forwards">${r.desc}</p>
+    <div class="result-recs" style="opacity:0;animation:fadeUp 0.8s ease 1.5s forwards">
+      <p class="recs-label">— 为你推荐的香水 —</p>
+      <div class="recs-list">
+        ${r.recs.map(rec => `
+          <p class="rec-item"><span>${rec.brand}</span> · ${rec.name}</p>
+        `).join('')}
+      </div>
+    </div>
+    <button class="btn-restart" style="opacity:0;animation:fadeUp 0.8s ease 1.7s forwards" onclick="restartQuiz()">再测一次</button>
+  `;
+
+  section.scrollIntoView({ behavior: 'smooth' });
+}
+
+function restartQuiz() {
+  current = 0;
+  answers = [];
+  selectedVal = null;
+  document.getElementById('result').style.display = 'none';
+  document.getElementById('quiz').style.display = 'block';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  renderQuestion();
+}
+</script>
+</body>
+</html>
